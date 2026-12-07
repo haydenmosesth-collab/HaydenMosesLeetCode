@@ -1,0 +1,25 @@
+class Solution:
+    def reverse(self, x: int) -> int:
+        INT_MAX = 2**31 - 1  # 2147483647
+        INT_MIN = -2**31     # -2147483648
+        
+        res = 0
+        # Save the sign and work with a positive number
+        sign = -1 if x < 0 else 1
+        x = abs(x)
+        
+        while x != 0:
+            # Pop the last digit
+            digit = x % 10
+            x //= 10
+            
+            # Check for overflow before pushing the digit
+            if res > INT_MAX // 10 or (res == INT_MAX // 10 and digit > INT_MAX % 10):
+                return 0
+            if sign == -1 and (res > abs(INT_MIN) // 10 or (res == abs(INT_MIN) // 10 and digit > 8)):
+                return 0
+                
+            # Push the digit onto the reversed number
+            res = res * 10 + digit
+            
+        return sign * res
