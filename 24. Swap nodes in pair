@@ -1,0 +1,29 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def swapPairs(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        # Create a dummy node to simplify edge cases when the head changes
+        dummy = ListNode(0, head)
+        prev = dummy
+        curr = head
+
+        # Ensure there are at least two nodes left to swap
+        while curr and curr.next:
+            # Save pointers to the second node and the start of the next pair
+            second = curr.next
+            next_pair = curr.next.next
+
+            # Rewire pointers to reverse the current pair
+            second.next = curr
+            curr.next = next_pair
+            prev.next = second
+
+            # Advance pointers to the next pair
+            prev = curr
+            curr = next_pair
+
+        return dummy.next24. s
