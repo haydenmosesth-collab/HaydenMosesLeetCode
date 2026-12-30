@@ -1,0 +1,15 @@
+class Solution:
+    def combinationSum(self, candidates: list[int], target: int) -> list[list[int]]:
+        result = []
+        def backtrack(index: int, current_path: list[int], remianing: int):
+            if remaining == 0:
+                result.append(current_path.copy())
+                return
+            if remaining < 0 or index >= len(candidates):
+                return
+            current_path.append(candidates[index])
+            backtrack(index, current_path, remaining - candidates[index])
+            current_path.pop()
+            backtrack(index + 1, current_path, remaining)
+        backtrack(0, [], target)
+        return result
